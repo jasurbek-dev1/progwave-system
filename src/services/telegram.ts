@@ -1,9 +1,11 @@
-// Paste your Telegram Bot Token here after creating a bot via @BotFather
-const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
-// Link to your Telegram channel or admin contact for the inline keyboard button
-const ADMIN_CONTACT_URL = 'https://t.me/your_admin_username';
-// Link for the rating / review button (e.g., Google Maps or your channel)
-const RATING_URL = 'https://t.me/your_channel_username';
+// @BotFather bergan tokenni aynan shu yerga qo'ying
+const BOT_TOKEN = '8975125693:AAGSgcqj1w-BETn2IaR5ss8pfyKoZtazRgw';
+
+// Admin bilan bog'lanish linki
+const ADMIN_CONTACT_URL = 'https://t.me/dasturchi_27';
+
+// Baholash yoki kanal linki (ixtiyoriy)
+const RATING_URL = 'https://t.me/lutfiddinov_dev';
 
 const BASE_URL = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
@@ -17,7 +19,9 @@ export async function sendOrderConfirmation(
   deliveryTimeMinutes: number,
   orderType: 'delivery' | 'pickup'
 ): Promise<TelegramSendResult> {
-  if (!BOT_TOKEN || BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
+  
+  // Shunchaki token kiritilganini tekshiramiz (ortiqcha taqqoslash olib tashlandi)
+  if (!BOT_TOKEN) {
     console.warn('[Telegram] Bot token not configured. Skipping Telegram notification.');
     return { ok: false, error: 'Bot token not configured' };
   }
@@ -79,7 +83,9 @@ export async function sendOrderAlert(
   customerName: string,
   totalAmount: number
 ): Promise<TelegramSendResult> {
-  if (!BOT_TOKEN || BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
+  
+  // Bu yerda ham ortiqcha shart olib tashlandi
+  if (!BOT_TOKEN) {
     return { ok: false, error: 'Bot token not configured' };
   }
 
